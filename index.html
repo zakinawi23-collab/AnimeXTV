@@ -24,6 +24,7 @@ main{padding:22px 5vw 55px}.section{margin:25px 0 32px}.section-head{display:fle
 .poster b{font-size:20px;text-shadow:0 2px 8px #000}
 .card-info{padding:11px 12px}.card-info strong{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.card-info small{display:block;color:var(--muted);margin-top:5px}
 .category-row{display:flex;gap:9px;flex-wrap:wrap}.category-row button.active{background:var(--accent)}
+.source-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.source-card{display:flex;gap:15px;align-items:flex-start;background:#0d1320;border:1px solid #30384d;border-radius:12px;padding:16px}.source-card h3{margin:0 0 7px}.source-card p{margin:0 0 12px;color:#c3cada;line-height:1.5;font-size:14px}.source-card a{color:#c6b8ff;font-weight:bold;text-decoration:none}.source-card a:hover{text-decoration:underline}.source-mark{width:46px;height:46px;flex:0 0 46px;border-radius:12px;display:grid;place-items:center;font-size:22px;font-weight:900}.muse{background:#28577a}.anione{background:#6a3d78}.source-note{margin-top:14px;line-height:1.5}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;margin:24px 0}
 #detail{display:none;grid-template-columns:190px 1fr;gap:22px}#detail .poster{height:260px;border-radius:10px}
 #detail h2{font-size:28px;margin:4px 0 10px}#detail p{line-height:1.6;color:#c7cddd}
@@ -33,13 +34,13 @@ video{width:100%;max-height:65vh;background:#000;border-radius:10px;margin-top:1
 .empty{padding:22px;color:var(--muted);border:1px dashed #3a4257;border-radius:12px}
 footer{padding:18px 5vw 35px;color:#788198;font-size:12px}
 @media(max-width:900px){.cards{grid-template-columns:repeat(3,minmax(0,1fr))}header{gap:12px;padding:0 3vw}nav{gap:0}nav button{padding:9px 7px}#search{width:150px}}
-@media(max-width:560px){header{height:auto;min-height:65px;flex-wrap:wrap;padding:10px 4vw}.right{width:100%;margin:0}#search{flex:1;width:auto}.hero{min-height:280px;padding:38px 5vw}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}#detail{grid-template-columns:1fr}#detail .poster{height:180px}}
+@media(max-width:560px){.source-grid{grid-template-columns:1fr}header{height:auto;min-height:65px;flex-wrap:wrap;padding:10px 4vw}.right{width:100%;margin:0}#search{flex:1;width:auto}.hero{min-height:280px;padding:38px 5vw}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}#detail{grid-template-columns:1fr}#detail .poster{height:180px}}
 </style>
 </head>
 <body>
 <header>
  <div class="logo">ANIME<span>X</span>TV</div>
- <nav aria-label="Menu utama"><button data-view="home">Utama</button><button data-view="catalog">Anime</button><button data-view="favourites">Kegemaran</button></nav>
+ <nav aria-label="Menu utama"><button data-view="home">Utama</button><button data-view="catalog">Anime</button><button data-view="favourites">Kegemaran</button><button data-scroll="legalSources">Sumber sah</button></nav>
  <div class="right"><input id="search" type="search" placeholder="Cari anime..." aria-label="Cari anime"><button class="ghost" id="searchBtn">Cari</button></div>
 </header>
 <section class="hero" id="home">
@@ -67,6 +68,14 @@ footer{padding:18px 5vw 35px;color:#788198;font-size:12px}
   <h2>Pemain video</h2><p class="muted">Masukkan pautan video MP4 atau HLS yang sah dan anda mempunyai kebenaran untuk menontonnya. Sokongan format bergantung pada browser VIDAA.</p>
   <div class="urlrow"><input id="videoUrl" type="url" placeholder="https://alamat-sah/video.mp4"><button class="primary" id="playBtn">Mainkan</button></div>
   <video id="video" controls playsinline></video><div id="status" role="status">Pemain sedia.</div>
+ </section>
+ <section class="panel" id="legalSources">
+  <div class="section-head"><h2>Sumber anime rasmi</h2><span class="hint">Pautan sah • ketersediaan ikut negara</span></div>
+  <div class="source-grid">
+   <article class="source-card"><div class="source-mark muse">M</div><div><h3>Muse Asia</h3><p>Saluran rasmi pengedar/pemegang lesen anime. Semak playlist episod penuh dan siri yang tersedia di Malaysia.</p><a href="https://www.youtube.com/@MuseAsia" target="_blank" rel="noopener noreferrer">Buka saluran rasmi ↗</a></div></article>
+   <article class="source-card"><div class="source-mark anione">A</div><div><h3>Ani-One Asia</h3><p>Saluran rasmi Medialink. Ada kandungan percuma dan tajuk tertentu untuk ahli ULTRA.</p><a href="https://www.youtube.com/@AniOneAsia" target="_blank" rel="noopener noreferrer">Buka saluran rasmi ↗</a></div></article>
+  </div>
+  <p class="muted source-note">Nota: AnimeXTV hanya memautkan ke saluran rasmi. YouTube akan mengurus iklan, akaun, sekatan wilayah dan main balik. Sesetengah episod mungkin tidak tersedia di Malaysia atau mungkin memerlukan keahlian. Kami tidak menyalin atau menghoskan video pihak lain.</p>
  </section>
  <section class="panel"><h2>Status katalog</h2><p class="muted">Paparan ini sudah mempunyai halaman utama, kategori, carian, butiran anime, senarai kegemaran dan pemain. Tajuk yang dipaparkan ialah contoh katalog sahaja — episod dan pautan strim sebenar belum disambungkan. Kandungan penuh memerlukan sumber/API yang sah dan dibenarkan.</p></section>
 </main>
@@ -102,7 +111,7 @@ $("favBtn").onclick=()=>{if(!selected)return;let a=favs();a=a.includes(selected.
 $("watchBtn").onclick=()=>{ $("playerPanel").style.display="block";go("playerPanel");$("videoUrl").focus()};
 $("backBtn").onclick=()=>{$("detail").style.display="none";go("catalog")};
 $("browseBtn").onclick=()=>setView("catalog");
-document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>setView(b.dataset.view));
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{if(b.dataset.scroll){go(b.dataset.scroll)}else setView(b.dataset.view)});
 $("searchBtn").onclick=()=>{view="catalog";renderCards();go("catalog")};
 $("search").addEventListener("input",()=>{view="catalog";renderCards()});
 $("playBtn").onclick=()=>{let url=$("videoUrl").value.trim();try{let u=new URL(url);if(!/^https?:$/.test(u.protocol))throw 0}catch(e){$("status").textContent="Masukkan URL http atau https yang sah.";return}let v=$("video");v.pause();v.src=url;v.load();$("status").textContent="Memuatkan video. Jika tidak dimainkan, format/codec mungkin tidak disokong TV.";v.play().catch(()=>$("status").textContent="Tekan Play pada pemain jika autoplay disekat.");v.onerror=()=>$("status").textContent="Gagal memainkan video. Semak pautan atau sokongan browser VIDAA."};
