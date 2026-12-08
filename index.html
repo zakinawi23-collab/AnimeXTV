@@ -1,87 +1,114 @@
 <!doctype html>
 <html lang="ms">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#090b12">
-<title>AnimeXTV</title>
+<title>AnimeXTV — Anime untuk TV</title>
 <style>
-:root{color-scheme:dark;--bg:#090b12;--panel:#151a27;--accent:#7c5cff;--muted:#aab1c4}
-*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:#fff;font-family:Arial,Helvetica,sans-serif}
-body{overflow-x:hidden}header{height:76px;display:flex;align-items:center;gap:28px;padding:0 5vw;background:linear-gradient(#080a10,rgba(8,10,16,.88));position:sticky;top:0;z-index:5}
-.logo{font-size:27px;font-weight:900;letter-spacing:-1px;color:#fff}.logo span{color:var(--accent)}
-nav{display:flex;gap:22px;color:#d7d9e2;font-size:15px}.navitem{padding:10px 5px}
-.actions{margin-left:auto;display:flex;gap:12px;align-items:center}
-button,input{font:inherit}button{border:0;color:#fff;background:#272d40;border-radius:9px;padding:12px 17px;cursor:pointer}
-button.primary{background:var(--accent)}button:focus-visible,.navitem:focus-visible,.tile:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:3px}
-.hero{min-height:330px;padding:62px 6vw 45px;background:radial-gradient(ellipse at 75% 25%,#49318c 0%,#1d1b3b 25%,#101522 62%,#090b12 100%);display:flex;align-items:center}
-.hero-inner{max-width:650px}.eyebrow{color:#b9aaff;font-size:13px;letter-spacing:2px;font-weight:bold}.hero h1{font-size:clamp(36px,6vw,64px);line-height:1;margin:14px 0}.hero p{color:#d0d3df;line-height:1.6;max-width:560px}.hero-buttons{display:flex;gap:12px;margin-top:22px}
-main{padding:22px 5vw 60px}.section-head{display:flex;align-items:center;justify-content:space-between;margin:10px 0 16px}.section-head h2{font-size:21px;margin:0}.hint{font-size:12px;color:var(--muted)}
-.tiles{display:grid;grid-template-columns:repeat(5,minmax(120px,1fr));gap:15px}
-.tile{min-height:138px;border-radius:12px;background:linear-gradient(145deg,#302c55,#171d2d 68%,#10131d);padding:17px;display:flex;flex-direction:column;justify-content:flex-end;cursor:pointer;border:1px solid #34394a;transition:transform .15s}
-.tile:nth-child(2n){background:linear-gradient(145deg,#4b3154,#202036 68%,#10131d)}.tile:nth-child(3n){background:linear-gradient(145deg,#23485a,#192b3d 68%,#10131d)}
-.tile:focus,.tile:hover{transform:scale(1.035);background-color:#38305f}.tile strong{font-size:16px}.tile small{color:#c0c5d4;margin-top:6px}
-.panel{background:var(--panel);border:1px solid #30364a;border-radius:14px;padding:20px;margin-top:25px}.panel h2{margin:0 0 9px}.panel p{color:var(--muted);line-height:1.55}
-.urlrow{display:flex;gap:10px;flex-wrap:wrap}.urlrow input{flex:1;min-width:220px;background:#090d17;border:1px solid #3a4157;border-radius:9px;color:#fff;padding:13px}
-#playerWrap{display:none;margin-top:22px}.playerbox{background:#000;border-radius:12px;overflow:hidden}video{width:100%;max-height:65vh;background:#000}#status{color:#c8cce0;font-size:13px;margin-top:10px}
-footer{padding:20px 5vw 35px;color:#778097;font-size:12px}
-@media(max-width:800px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}header{gap:12px;padding:0 4vw}nav{gap:10px}.hero{min-height:280px;padding:42px 5vw}}
+:root{color-scheme:dark;--bg:#080a11;--panel:#141927;--muted:#aab2c6;--accent:#8b6cff;--line:#30384d}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:#fff;font-family:Arial,Helvetica,sans-serif}
+button,input{font:inherit}button{border:1px solid transparent;border-radius:9px;padding:12px 17px;background:#283047;color:#fff;cursor:pointer}button.primary{background:var(--accent)}button.ghost{background:#171d2c;border-color:#3b4359}
+:focus-visible{outline:3px solid #fff!important;outline-offset:3px}
+header{height:72px;display:flex;align-items:center;gap:30px;padding:0 5vw;position:sticky;top:0;z-index:10;background:#090b12ed;border-bottom:1px solid #ffffff12;backdrop-filter:blur(10px)}
+.logo{font-size:25px;font-weight:900;letter-spacing:-1px;white-space:nowrap}.logo span{color:var(--accent)}
+nav{display:flex;gap:8px}nav button{background:transparent;color:#d4d8e4;padding:10px 12px}.right{margin-left:auto;display:flex;gap:10px;align-items:center}
+#search{width:min(28vw,260px);background:#171d2c;border:1px solid var(--line);border-radius:9px;color:white;padding:11px 13px}
+.hero{min-height:350px;padding:58px 6vw 45px;display:flex;align-items:center;background:radial-gradient(ellipse at 78% 25%,#553b91 0%,#272044 27%,#111827 62%,#080a11 100%)}
+.hero-inner{max-width:650px}.eyebrow{font-size:12px;letter-spacing:2px;color:#c6b8ff;font-weight:bold}.hero h1{font-size:clamp(38px,6vw,68px);line-height:1;margin:13px 0}.hero p{color:#d5d8e4;line-height:1.6;max-width:570px}
+main{padding:22px 5vw 55px}.section{margin:25px 0 32px}.section-head{display:flex;align-items:center;justify-content:space-between;gap:15px;margin:0 0 15px}.section-head h2{font-size:21px;margin:0}.muted,.hint{color:var(--muted);font-size:13px}
+.cards{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+.card{min-width:0;cursor:pointer;border-radius:12px;overflow:hidden;background:#151b29;border:1px solid #ffffff12;transition:transform .14s,border-color .14s}
+.card:hover,.card:focus{transform:translateY(-3px);border-color:#9c87ff}
+.poster{height:175px;display:flex;align-items:end;padding:13px;background:linear-gradient(145deg,var(--c1),var(--c2) 60%,#10131d);position:relative;isolation:isolate}
+.poster:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 70% 25%,#ffffff38,transparent 36%),linear-gradient(0deg,#05070cbb,transparent 70%);z-index:-1}
+.poster b{font-size:20px;text-shadow:0 2px 8px #000}
+.card-info{padding:11px 12px}.card-info strong{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.card-info small{display:block;color:var(--muted);margin-top:5px}
+.category-row{display:flex;gap:9px;flex-wrap:wrap}.category-row button.active{background:var(--accent)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;margin:24px 0}
+#detail{display:none;grid-template-columns:190px 1fr;gap:22px}#detail .poster{height:260px;border-radius:10px}
+#detail h2{font-size:28px;margin:4px 0 10px}#detail p{line-height:1.6;color:#c7cddd}
+#detailActions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+#playerPanel{display:none}.urlrow{display:flex;gap:10px;flex-wrap:wrap}.urlrow input{flex:1;min-width:200px;background:#090d17;border:1px solid #424a61;border-radius:9px;color:white;padding:13px}
+video{width:100%;max-height:65vh;background:#000;border-radius:10px;margin-top:15px}#status{font-size:13px;color:#c7cddd;margin-top:10px}
+.empty{padding:22px;color:var(--muted);border:1px dashed #3a4257;border-radius:12px}
+footer{padding:18px 5vw 35px;color:#788198;font-size:12px}
+@media(max-width:900px){.cards{grid-template-columns:repeat(3,minmax(0,1fr))}header{gap:12px;padding:0 3vw}nav{gap:0}nav button{padding:9px 7px}#search{width:150px}}
+@media(max-width:560px){header{height:auto;min-height:65px;flex-wrap:wrap;padding:10px 4vw}.right{width:100%;margin:0}#search{flex:1;width:auto}.hero{min-height:280px;padding:38px 5vw}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}#detail{grid-template-columns:1fr}#detail .poster{height:180px}}
 </style>
 </head>
 <body>
 <header>
  <div class="logo">ANIME<span>X</span>TV</div>
- <nav aria-label="Menu"><div class="navitem" tabindex="0" data-target="home">Utama</div><div class="navitem" tabindex="0" data-target="categories">Kategori</div><div class="navitem" tabindex="0" data-target="watch">Pemain</div></nav>
- <div class="actions"><button id="searchBtn" type="button">Cari</button></div>
+ <nav aria-label="Menu utama"><button data-view="home">Utama</button><button data-view="catalog">Anime</button><button data-view="favourites">Kegemaran</button></nav>
+ <div class="right"><input id="search" type="search" placeholder="Cari anime..." aria-label="Cari anime"><button class="ghost" id="searchBtn">Cari</button></div>
 </header>
 <section class="hero" id="home">
- <div class="hero-inner">
-  <div class="eyebrow">HIBURAN DI SKRIN BESAR</div>
-  <h1>AnimeXTV</h1>
-  <p>Antaramuka tontonan yang ringkas untuk TV. Pilih kategori atau masukkan pautan video yang anda miliki dan dibenarkan untuk ditonton.</p>
-  <div class="hero-buttons"><button class="primary" id="goPlayer">▶ Buka pemain</button><button id="goCategories">Lihat kategori</button></div>
+ <div class="hero-inner"><div class="eyebrow">ANIME • DI SKRIN BESAR</div><h1>AnimeXTV</h1>
+ <p>Tempat untuk meneroka anime dengan paparan ringkas, mesra remote TV dan mudah digunakan pada browser Hisense VIDAA.</p>
+ <button class="primary" id="browseBtn">Teroka anime</button>
  </div>
 </section>
 <main>
- <section id="categories">
-  <div class="section-head"><h2>Teroka kategori</h2><span class="hint">Pilih menggunakan remote TV</span></div>
-  <div class="tiles">
-   <div class="tile" tabindex="0" role="button" data-cat="Anime"><strong>Anime</strong><small>Animasi Jepun</small></div>
-   <div class="tile" tabindex="0" role="button" data-cat="Aksi"><strong>Aksi</strong><small>Pengembaraan & aksi</small></div>
-   <div class="tile" tabindex="0" role="button" data-cat="Fantasi"><strong>Fantasi</strong><small>Dunia imaginasi</small></div>
-   <div class="tile" tabindex="0" role="button" data-cat="Komedi"><strong>Komedi</strong><small>Santai & lucu</small></div>
-   <div class="tile" tabindex="0" role="button" data-cat="Kegemaran"><strong>Kegemaran</strong><small>Simpan pilihan anda</small></div>
+ <section class="section" id="catalog">
+  <div class="section-head"><h2>Kategori</h2><span class="hint">Pilih dengan remote TV</span></div>
+  <div class="category-row" id="categories"></div>
+ </section>
+ <section class="section">
+  <div class="section-head"><h2 id="listTitle">Pilihan anime</h2><span class="hint" id="count"></span></div>
+  <div class="cards" id="cards"></div>
+ </section>
+ <section class="panel" id="detail" aria-live="polite">
+  <div class="poster" id="detailPoster"><b id="detailPosterTitle"></b></div>
+  <div><div class="eyebrow">MAKLUMAT ANIME</div><h2 id="detailTitle"></h2><div class="muted" id="detailMeta"></div><p id="detailDesc"></p>
+   <div id="detailActions"><button class="primary" id="watchBtn">▶ Tonton / masukkan pautan</button><button class="ghost" id="favBtn">♡ Simpan kegemaran</button><button class="ghost" id="backBtn">Kembali</button></div>
   </div>
  </section>
- <section class="panel" id="watch">
-  <h2>Pemain video</h2>
-  <p>Masukkan URL video terus (contohnya fail MP4 atau strim HLS yang dibenarkan). Keserasian format bergantung pada model Hisense dan browser VIDAA.</p>
-  <div class="urlrow"><input id="videoUrl" type="url" placeholder="https://contoh.com/video.mp4" autocomplete="off"><button class="primary" id="playBtn">Mainkan</button></div>
-  <div id="playerWrap"><div class="playerbox"><video id="video" controls playsinline></video></div><div id="status" role="status"></div></div>
+ <section class="panel" id="playerPanel">
+  <h2>Pemain video</h2><p class="muted">Masukkan pautan video MP4 atau HLS yang sah dan anda mempunyai kebenaran untuk menontonnya. Sokongan format bergantung pada browser VIDAA.</p>
+  <div class="urlrow"><input id="videoUrl" type="url" placeholder="https://alamat-sah/video.mp4"><button class="primary" id="playBtn">Mainkan</button></div>
+  <video id="video" controls playsinline></video><div id="status" role="status">Pemain sedia.</div>
  </section>
- <section class="panel">
-  <h2>Nota keserasian TV</h2>
-  <p>Ini versi web awal untuk ujian pada browser VIDAA. Ia belum memasukkan katalog atau sumber kandungan automatik. Gunakan pautan video yang sah dan anda mempunyai kebenaran untuk mengaksesnya.</p>
- </section>
+ <section class="panel"><h2>Status katalog</h2><p class="muted">Paparan ini sudah mempunyai halaman utama, kategori, carian, butiran anime, senarai kegemaran dan pemain. Tajuk yang dipaparkan ialah contoh katalog sahaja — episod dan pautan strim sebenar belum disambungkan. Kandungan penuh memerlukan sumber/API yang sah dan dibenarkan.</p></section>
 </main>
-<footer>AnimeXTV · Versi ujian web · Direka untuk navigasi remote TV</footer>
+<footer>AnimeXTV · Web TV build · Navigasi remote: ↑ ↓ ← → dan OK/Enter · Esc untuk tutup paparan</footer>
 <script>
 (function(){
- const $=id=>document.getElementById(id);
- function focusFirst(){const el=document.querySelector('button,input,.tile,.navitem');if(el)el.focus()}
- function scrollToId(id){const el=$(id);if(el){el.scrollIntoView({behavior:'smooth',block:'start'});}}
- $('goPlayer').addEventListener('click',()=>{scrollToId('watch');$('videoUrl').focus()});
- $('goCategories').addEventListener('click',()=>scrollToId('categories'));
- $('searchBtn').addEventListener('click',()=>{$('videoUrl').focus();scrollToId('watch')});
- document.querySelectorAll('.navitem').forEach(el=>{el.addEventListener('click',()=>scrollToId(el.dataset.target));el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();scrollToId(el.dataset.target)}})});
- document.querySelectorAll('.tile').forEach(el=>{const act=()=>{$('status').textContent='Kategori dipilih: '+el.dataset.cat+'. Tambah katalog kandungan yang sah untuk memaparkan tajuk di sini.';scrollToId('watch')};el.addEventListener('click',act);el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();act()}})});
- function play(){const url=$('videoUrl').value.trim();if(!url){$('status').textContent='Masukkan pautan video dahulu.';return}try{const parsed=new URL(url);if(!/^https?:$/.test(parsed.protocol))throw new Error();}catch(e){$('status').textContent='Pautan tidak sah. Gunakan URL http atau https.';return}
-  const v=$('video');v.pause();v.removeAttribute('src');v.load();v.src=url;$('playerWrap').style.display='block';$('status').textContent='Memuatkan video… Jika tidak dimainkan, format atau codec mungkin tidak disokong oleh browser TV.';v.load();v.play().catch(()=>{$('status').textContent='Video dimuatkan. Tekan Play pada pemain jika autoplay disekat.'});
-  v.onerror=()=>{$('status').textContent='Tidak dapat memainkan video. Semak URL, format, codec atau sokongan browser VIDAA.'};
- }
- $('playBtn').addEventListener('click',play);$('videoUrl').addEventListener('keydown',e=>{if(e.key==='Enter')play()});
- document.addEventListener('keydown',e=>{if(e.key==='Escape'||e.key==='Backspace'){const v=$('video');if(!v.paused){v.pause();}}});
- window.addEventListener('load',focusFirst);
+const data=[
+{id:1,title:"Demon Slayer",genre:"Aksi",year:"2019",label:"Kimetsu no Yaiba",desc:"Pengembaraan Tanjiro dalam usaha menyelamatkan adiknya dan menghadapi ancaman iblis.",c1:"#8c342f",c2:"#211b2e"},
+{id:2,title:"One Piece",genre:"Pengembaraan",year:"1999",label:"Grand Line",desc:"Kisah kru lanun yang mengembara mencari harta legenda One Piece.",c1:"#26718a",c2:"#17243b"},
+{id:3,title:"Naruto",genre:"Aksi",year:"2002",label:"Ninja adventure",desc:"Seorang ninja muda berusaha mendapatkan pengiktirafan dan melindungi rakan-rakannya.",c1:"#b66b26",c2:"#42263a"},
+{id:4,title:"Jujutsu Kaisen",genre:"Aksi",year:"2020",label:"Cursed energy",desc:"Pelajar sekolah menengah terlibat dalam dunia sumpahan dan ahli sihir jujutsu.",c1:"#554c86",c2:"#17213b"},
+{id:5,title:"Spy x Family",genre:"Komedi",year:"2022",label:"Family mission",desc:"Sebuah keluarga luar biasa menyembunyikan rahsia masing-masing dalam misi sulit.",c1:"#b18b4a",c2:"#344b4b"},
+{id:6,title:"Frieren",genre:"Fantasi",year:"2023",label:"Beyond journey's end",desc:"Ahli sihir elf mengembara memahami masa, kenangan dan hubungan selepas pengembaraan besar.",c1:"#398b91",c2:"#29345d"},
+{id:7,title:"My Hero Academia",genre:"Aksi",year:"2016",label:"Hero academy",desc:"Seorang remaja mengejar impian menjadi wira dalam dunia yang dipenuhi kuasa istimewa.",c1:"#387a62",c2:"#26334d"},
+{id:8,title:"Haikyu!!",genre:"Sukan",year:"2014",label:"Volleyball",desc:"Pasukan bola tampar sekolah berusaha memperbaiki permainan dan mencapai kejayaan.",c1:"#c46a32",c2:"#273a54"},
+{id:9,title:"Your Name",genre:"Romantik",year:"2016",label:"Movie",desc:"Dua remaja mengalami hubungan misteri yang menghubungkan kehidupan mereka.",c1:"#5c6fa8",c2:"#a05f78"},
+{id:10,title:"Fullmetal Alchemist",genre:"Fantasi",year:"2009",label:"Brotherhood",desc:"Dua beradik mencari jalan memulihkan tubuh mereka melalui perjalanan penuh cabaran.",c1:"#96714a",c2:"#293748"},
+{id:11,title:"Dr. Stone",genre:"Pengembaraan",year:"2019",label:"Science adventure",desc:"Selepas manusia membatu, seorang remaja menggunakan sains untuk membina semula tamadun.",c1:"#4b997d",c2:"#24394d"},
+{id:12,title:"Kaguya-sama",genre:"Komedi",year:"2019",label:"Love is war",desc:"Dua pelajar pintar bersaing dalam permainan psikologi untuk membuat seorang lagi mengaku cinta.",c1:"#a64e66",c2:"#342644"}
+];
+const genres=["Semua","Aksi","Pengembaraan","Fantasi","Komedi","Sukan","Romantik"];
+let activeGenre="Semua",view="home",selected=null;
+const $=id=>document.getElementById(id);
+const favs=()=>{try{return JSON.parse(localStorage.getItem("animextv-favs")||"[]")}catch(e){return[]}};
+function saveFavs(a){try{localStorage.setItem("animextv-favs",JSON.stringify(a))}catch(e){}}
+function go(id){$(id).scrollIntoView({behavior:"smooth",block:"start"})}
+function renderCategories(){$("categories").innerHTML=genres.map(g=>'<button class="'+(g===activeGenre?'active':'ghost')+'" data-genre="'+g+'">'+g+'</button>').join("");$("categories").querySelectorAll("button").forEach(b=>b.onclick=()=>{activeGenre=b.dataset.genre;renderCategories();renderCards()})}
+function filtered(){let q=$("search").value.trim().toLowerCase();return data.filter(a=>(activeGenre==="Semua"||a.genre===activeGenre)&&(!q||(a.title+" "+a.genre+" "+a.label).toLowerCase().includes(q)))}
+function renderCards(){let list=view==="favourites"?data.filter(a=>favs().includes(a.id)):filtered();$("listTitle").textContent=view==="favourites"?"Kegemaran":(activeGenre==="Semua"?"Pilihan anime":activeGenre);$("count").textContent=list.length+" tajuk contoh";$("cards").innerHTML=list.length?list.map(a=>'<article class="card" tabindex="0" role="button" data-id="'+a.id+'"><div class="poster" style="--c1:'+a.c1+';--c2:'+a.c2+'"><b>'+a.title+'</b></div><div class="card-info"><strong>'+a.title+'</strong><small>'+a.year+' · '+a.genre+'</small></div></article>').join(""):'<div class="empty">Belum ada anime dalam senarai ini.</div>';$("cards").querySelectorAll(".card").forEach(c=>{let fn=()=>openDetail(+c.dataset.id);c.onclick=fn;c.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();fn()}}})}
+function openDetail(id){selected=data.find(a=>a.id===id);if(!selected)return;$("detailPoster").style.setProperty("--c1",selected.c1);$("detailPoster").style.setProperty("--c2",selected.c2);$("detailPosterTitle").textContent=selected.title;$("detailTitle").textContent=selected.title;$("detailMeta").textContent=selected.year+" · "+selected.genre+" · "+selected.label;$("detailDesc").textContent=selected.desc;$("favBtn").textContent=favs().includes(id)?"♥ Dalam kegemaran":"♡ Simpan kegemaran";$("detail").style.display="grid";go("detail")}
+function setView(v){view=v;$("detail").style.display="none";if(v==="home"){go("home");activeGenre="Semua";renderCategories()}else{go("catalog")}renderCards()}
+$("favBtn").onclick=()=>{if(!selected)return;let a=favs();a=a.includes(selected.id)?a.filter(x=>x!==selected.id):a.concat(selected.id);saveFavs(a);$("favBtn").textContent=a.includes(selected.id)?"♥ Dalam kegemaran":"♡ Simpan kegemaran";if(view==="favourites")renderCards()};
+$("watchBtn").onclick=()=>{ $("playerPanel").style.display="block";go("playerPanel");$("videoUrl").focus()};
+$("backBtn").onclick=()=>{$("detail").style.display="none";go("catalog")};
+$("browseBtn").onclick=()=>setView("catalog");
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>setView(b.dataset.view));
+$("searchBtn").onclick=()=>{view="catalog";renderCards();go("catalog")};
+$("search").addEventListener("input",()=>{view="catalog";renderCards()});
+$("playBtn").onclick=()=>{let url=$("videoUrl").value.trim();try{let u=new URL(url);if(!/^https?:$/.test(u.protocol))throw 0}catch(e){$("status").textContent="Masukkan URL http atau https yang sah.";return}let v=$("video");v.pause();v.src=url;v.load();$("status").textContent="Memuatkan video. Jika tidak dimainkan, format/codec mungkin tidak disokong TV.";v.play().catch(()=>$("status").textContent="Tekan Play pada pemain jika autoplay disekat.");v.onerror=()=>$("status").textContent="Gagal memainkan video. Semak pautan atau sokongan browser VIDAA."};
+$("videoUrl").addEventListener("keydown",e=>{if(e.key==="Enter")$("playBtn").click()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"||e.key==="Backspace"){if($("detail").style.display==="grid"){$("detail").style.display="none";go("catalog")}else if(!$("video").paused)$("video").pause()}});
+renderCategories();renderCards();
 })();
 </script>
 </body></html>
