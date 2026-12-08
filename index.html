@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090b12">
+<title>AnimeXTV</title>
+<style>
+:root{color-scheme:dark;--bg:#090b12;--panel:#151a27;--accent:#7c5cff;--muted:#aab1c4}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:#fff;font-family:Arial,Helvetica,sans-serif}
+body{overflow-x:hidden}header{height:76px;display:flex;align-items:center;gap:28px;padding:0 5vw;background:linear-gradient(#080a10,rgba(8,10,16,.88));position:sticky;top:0;z-index:5}
+.logo{font-size:27px;font-weight:900;letter-spacing:-1px;color:#fff}.logo span{color:var(--accent)}
+nav{display:flex;gap:22px;color:#d7d9e2;font-size:15px}.navitem{padding:10px 5px}
+.actions{margin-left:auto;display:flex;gap:12px;align-items:center}
+button,input{font:inherit}button{border:0;color:#fff;background:#272d40;border-radius:9px;padding:12px 17px;cursor:pointer}
+button.primary{background:var(--accent)}button:focus-visible,.navitem:focus-visible,.tile:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.hero{min-height:330px;padding:62px 6vw 45px;background:radial-gradient(ellipse at 75% 25%,#49318c 0%,#1d1b3b 25%,#101522 62%,#090b12 100%);display:flex;align-items:center}
+.hero-inner{max-width:650px}.eyebrow{color:#b9aaff;font-size:13px;letter-spacing:2px;font-weight:bold}.hero h1{font-size:clamp(36px,6vw,64px);line-height:1;margin:14px 0}.hero p{color:#d0d3df;line-height:1.6;max-width:560px}.hero-buttons{display:flex;gap:12px;margin-top:22px}
+main{padding:22px 5vw 60px}.section-head{display:flex;align-items:center;justify-content:space-between;margin:10px 0 16px}.section-head h2{font-size:21px;margin:0}.hint{font-size:12px;color:var(--muted)}
+.tiles{display:grid;grid-template-columns:repeat(5,minmax(120px,1fr));gap:15px}
+.tile{min-height:138px;border-radius:12px;background:linear-gradient(145deg,#302c55,#171d2d 68%,#10131d);padding:17px;display:flex;flex-direction:column;justify-content:flex-end;cursor:pointer;border:1px solid #34394a;transition:transform .15s}
+.tile:nth-child(2n){background:linear-gradient(145deg,#4b3154,#202036 68%,#10131d)}.tile:nth-child(3n){background:linear-gradient(145deg,#23485a,#192b3d 68%,#10131d)}
+.tile:focus,.tile:hover{transform:scale(1.035);background-color:#38305f}.tile strong{font-size:16px}.tile small{color:#c0c5d4;margin-top:6px}
+.panel{background:var(--panel);border:1px solid #30364a;border-radius:14px;padding:20px;margin-top:25px}.panel h2{margin:0 0 9px}.panel p{color:var(--muted);line-height:1.55}
+.urlrow{display:flex;gap:10px;flex-wrap:wrap}.urlrow input{flex:1;min-width:220px;background:#090d17;border:1px solid #3a4157;border-radius:9px;color:#fff;padding:13px}
+#playerWrap{display:none;margin-top:22px}.playerbox{background:#000;border-radius:12px;overflow:hidden}video{width:100%;max-height:65vh;background:#000}#status{color:#c8cce0;font-size:13px;margin-top:10px}
+footer{padding:20px 5vw 35px;color:#778097;font-size:12px}
+@media(max-width:800px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}header{gap:12px;padding:0 4vw}nav{gap:10px}.hero{min-height:280px;padding:42px 5vw}}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">ANIME<span>X</span>TV</div>
+ <nav aria-label="Menu"><div class="navitem" tabindex="0" data-target="home">Utama</div><div class="navitem" tabindex="0" data-target="categories">Kategori</div><div class="navitem" tabindex="0" data-target="watch">Pemain</div></nav>
+ <div class="actions"><button id="searchBtn" type="button">Cari</button></div>
+</header>
+<section class="hero" id="home">
+ <div class="hero-inner">
+  <div class="eyebrow">HIBURAN DI SKRIN BESAR</div>
+  <h1>AnimeXTV</h1>
+  <p>Antaramuka tontonan yang ringkas untuk TV. Pilih kategori atau masukkan pautan video yang anda miliki dan dibenarkan untuk ditonton.</p>
+  <div class="hero-buttons"><button class="primary" id="goPlayer">▶ Buka pemain</button><button id="goCategories">Lihat kategori</button></div>
+ </div>
+</section>
+<main>
+ <section id="categories">
+  <div class="section-head"><h2>Teroka kategori</h2><span class="hint">Pilih menggunakan remote TV</span></div>
+  <div class="tiles">
+   <div class="tile" tabindex="0" role="button" data-cat="Anime"><strong>Anime</strong><small>Animasi Jepun</small></div>
+   <div class="tile" tabindex="0" role="button" data-cat="Aksi"><strong>Aksi</strong><small>Pengembaraan & aksi</small></div>
+   <div class="tile" tabindex="0" role="button" data-cat="Fantasi"><strong>Fantasi</strong><small>Dunia imaginasi</small></div>
+   <div class="tile" tabindex="0" role="button" data-cat="Komedi"><strong>Komedi</strong><small>Santai & lucu</small></div>
+   <div class="tile" tabindex="0" role="button" data-cat="Kegemaran"><strong>Kegemaran</strong><small>Simpan pilihan anda</small></div>
+  </div>
+ </section>
+ <section class="panel" id="watch">
+  <h2>Pemain video</h2>
+  <p>Masukkan URL video terus (contohnya fail MP4 atau strim HLS yang dibenarkan). Keserasian format bergantung pada model Hisense dan browser VIDAA.</p>
+  <div class="urlrow"><input id="videoUrl" type="url" placeholder="https://contoh.com/video.mp4" autocomplete="off"><button class="primary" id="playBtn">Mainkan</button></div>
+  <div id="playerWrap"><div class="playerbox"><video id="video" controls playsinline></video></div><div id="status" role="status"></div></div>
+ </section>
+ <section class="panel">
+  <h2>Nota keserasian TV</h2>
+  <p>Ini versi web awal untuk ujian pada browser VIDAA. Ia belum memasukkan katalog atau sumber kandungan automatik. Gunakan pautan video yang sah dan anda mempunyai kebenaran untuk mengaksesnya.</p>
+ </section>
+</main>
+<footer>AnimeXTV · Versi ujian web · Direka untuk navigasi remote TV</footer>
+<script>
+(function(){
+ const $=id=>document.getElementById(id);
+ function focusFirst(){const el=document.querySelector('button,input,.tile,.navitem');if(el)el.focus()}
+ function scrollToId(id){const el=$(id);if(el){el.scrollIntoView({behavior:'smooth',block:'start'});}}
+ $('goPlayer').addEventListener('click',()=>{scrollToId('watch');$('videoUrl').focus()});
+ $('goCategories').addEventListener('click',()=>scrollToId('categories'));
+ $('searchBtn').addEventListener('click',()=>{$('videoUrl').focus();scrollToId('watch')});
+ document.querySelectorAll('.navitem').forEach(el=>{el.addEventListener('click',()=>scrollToId(el.dataset.target));el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();scrollToId(el.dataset.target)}})});
+ document.querySelectorAll('.tile').forEach(el=>{const act=()=>{$('status').textContent='Kategori dipilih: '+el.dataset.cat+'. Tambah katalog kandungan yang sah untuk memaparkan tajuk di sini.';scrollToId('watch')};el.addEventListener('click',act);el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();act()}})});
+ function play(){const url=$('videoUrl').value.trim();if(!url){$('status').textContent='Masukkan pautan video dahulu.';return}try{const parsed=new URL(url);if(!/^https?:$/.test(parsed.protocol))throw new Error();}catch(e){$('status').textContent='Pautan tidak sah. Gunakan URL http atau https.';return}
+  const v=$('video');v.pause();v.removeAttribute('src');v.load();v.src=url;$('playerWrap').style.display='block';$('status').textContent='Memuatkan video… Jika tidak dimainkan, format atau codec mungkin tidak disokong oleh browser TV.';v.load();v.play().catch(()=>{$('status').textContent='Video dimuatkan. Tekan Play pada pemain jika autoplay disekat.'});
+  v.onerror=()=>{$('status').textContent='Tidak dapat memainkan video. Semak URL, format, codec atau sokongan browser VIDAA.'};
+ }
+ $('playBtn').addEventListener('click',play);$('videoUrl').addEventListener('keydown',e=>{if(e.key==='Enter')play()});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'||e.key==='Backspace'){const v=$('video');if(!v.paused){v.pause();}}});
+ window.addEventListener('load',focusFirst);
+})();
+</script>
+</body></html>
